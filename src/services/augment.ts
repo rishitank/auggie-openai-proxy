@@ -48,16 +48,16 @@ export type StreamChunk =
 
 /** LanguageModelV2 message types */
 interface SystemMessage {
-  role: MessageRole.System;
+  role: typeof MessageRole.System;
   content: string;
 }
 interface UserMessage {
-  role: MessageRole.User;
-  content: { type: ContentType.Text; text: string }[];
+  role: typeof MessageRole.User;
+  content: { type: typeof ContentType.Text; text: string }[];
 }
 interface AssistantMessage {
-  role: MessageRole.Assistant;
-  content: { type: ContentType.Text; text: string }[];
+  role: typeof MessageRole.Assistant;
+  content: { type: typeof ContentType.Text; text: string }[];
 }
 type LMV2Message = SystemMessage | UserMessage | AssistantMessage;
 

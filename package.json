@@ -44,7 +44,7 @@
   "scripts": {
     "build": "tsup",
     "start": "node dist/index.js",
-    "dev": "node --experimental-transform-types --conditions=auggie-dev --watch src/index.ts",
+    "dev": "node --conditions=auggie-dev --watch src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

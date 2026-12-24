@@ -6,8 +6,7 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
 interface PackageJson {
   version: string;
@@ -20,7 +19,7 @@ interface PackageJson {
  * Uses import.meta.url to find the package.json relative to this file
  */
 const loadPackageJson = (): PackageJson => {
-  const __dirname = dirname(fileURLToPath(import.meta.url));
+  const __dirname = import.meta.dirname;
   // Navigate from src/ or dist/ to project root
   const packagePath = join(__dirname, '..', 'package.json');
   try {
