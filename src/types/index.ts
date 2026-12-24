@@ -7,23 +7,25 @@
 import { z } from 'zod';
 
 // =============================================================================
-// Enums
+// Constant value sets (no `enum`: Node runs this source by stripping the types)
 // =============================================================================
 
 /** Message roles for chat completions */
-export enum MessageRole {
-  System = 'system',
-  User = 'user',
-  Assistant = 'assistant',
-  Developer = 'developer', // OpenAI-specific, maps to System for Augment SDK
-  Tool = 'tool', // Tool call results - filtered out before sending to Augment
-  Function = 'function', // Legacy function call results - filtered out before sending to Augment
-}
+export const MessageRole = {
+  System: 'system',
+  User: 'user',
+  Assistant: 'assistant',
+  Developer: 'developer', // OpenAI-specific, maps to System for Augment SDK
+  Tool: 'tool', // Tool call results - filtered out before sending to Augment
+  Function: 'function', // Legacy function call results - filtered out before sending to Augment
+} as const;
+export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole];
 
 /** Content types for language model messages */
-export enum ContentType {
-  Text = 'text',
-}
+export const ContentType = {
+  Text: 'text',
+} as const;
+export type ContentType = (typeof ContentType)[keyof typeof ContentType];
 
 // =============================================================================
 // OpenAI API Types (Request/Response schemas)
@@ -206,16 +208,17 @@ export type WebhookConfig = z.infer<typeof WebhookConfigSchema>;
 // =============================================================================
 
 /** Finish reasons for completions */
-export enum FinishReason {
-  Stop = 'stop',
-  Length = 'length',
-}
+export const FinishReason = {
+  Stop: 'stop',
+  Length: 'length',
+} as const;
+export type FinishReason = (typeof FinishReason)[keyof typeof FinishReason];
 
 /** Chat completion choice */
 export interface ChatCompletionChoice {
   readonly index: number;
   readonly message: {
-    readonly role: MessageRole.Assistant;
+    readonly role: typeof MessageRole.Assistant;
     readonly content: string;
   };
   readonly finish_reason: FinishReason | null;
@@ -264,7 +267,7 @@ export interface StreamDelta {
 export interface StreamChunkChoice {
   readonly index: number;
   readonly delta: StreamDelta;
-  readonly finish_reason: FinishReason.Stop | null;
+  readonly finish_reason: typeof FinishReason.Stop | null;
 }
 
 /** Streaming chunk response */

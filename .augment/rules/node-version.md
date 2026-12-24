@@ -2,11 +2,12 @@
 
 ## Required Version
 
-This project uses **Node.js 24** with native TypeScript support (no transpilation needed).
+This project uses the latest stable Node, which runs TypeScript natively (no transpilation needed).
 
 ## Native TypeScript Execution
 
-- Run TypeScript directly: `node --experimental-strip-types src/index.ts`
+- Run TypeScript directly: `node --conditions=auggie-dev src/index.ts`
+- Node strips types only: no `enum`, namespaces or parameter properties (`erasableSyntaxOnly` enforces this)
 - No `tsx` or `ts-node` required
 - Subpath imports require `--conditions` flag in some contexts
 
@@ -15,9 +16,6 @@ This project uses **Node.js 24** with native TypeScript support (no transpilatio
 ```json
 {
   "type": "module",
-  "engines": {
-    "node": ">=24.0.0"
-  },
   "imports": {
     "#config": "./src/config.ts",
     "#services/*": "./src/services/*.ts",
