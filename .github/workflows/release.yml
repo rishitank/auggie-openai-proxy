@@ -30,26 +30,6 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      # Auto-merge the Release PR so every merge to main triggers a release
-      - name: Auto-merge Release PR
-        if: steps.release.outputs.pr
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const prNumber = ${{ steps.release.outputs.pr }};
-            try {
-              await github.rest.pulls.merge({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: prNumber,
-                merge_method: 'squash'
-              });
-              core.info(`✅ Release PR #${prNumber} merged successfully`);
-            } catch (error) {
-              core.warning(`⚠️ Failed to auto-merge Release PR #${prNumber}: ${error.message}`);
-              core.warning('Manual merge may be required if there are conflicts or branch protection rules.');
-            }
-
   # Build and attach artifacts to the GitHub Release
   build-release:
     name: Build Release Artifacts

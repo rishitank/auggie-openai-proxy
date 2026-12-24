@@ -36,7 +36,5 @@ Add these status checks as required:
 
 ## Notes
 
-- The release workflow uses `actions/github-script` to auto-merge Release PRs
-- If branch protection blocks auto-merge, you may need to use a PAT with bypass permissions
-- Or manually merge Release PRs when they're created
+- Nothing merges by itself: every pull request, Release PRs included, is reviewed and merged by hand
 
