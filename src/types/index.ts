@@ -184,7 +184,7 @@ export const WebhookRequestSchema = z
         data.value2,
         data.value3,
       ].some((v) => typeof v === 'string' && v.trim() !== ''),
-    { message: 'At least one message field is required' }
+    { error: 'At least one message field is required' }
   );
 export type WebhookRequest = z.infer<typeof WebhookRequestSchema>;
 
